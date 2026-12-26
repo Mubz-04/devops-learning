@@ -1,13 +1,40 @@
-name: CICD Workflow
+name: Combined Matrix Applications
 on: push
 
 jobs:
- build: 
+ build:
   runs-on: ubuntu-latest
+  
+  strategy:
+   matrix:
+    python-version: ['3.11', '3.12', '3.13']
+
   steps:
-   - name: Checkout code
-     uses: actions/checkout@v2
-   - name: Test-workflow
-     run: echo "Hellow this is my first test run"
+  - name: Checkout code
+    uses: actions/checkout@v7
+  - name:  Set up Python
+    uses: actions/setup-python@v7
+
+    with:
+     python-version: ${{ matrix.python-version }}
+
+    name: Install dependecies
+    run: |
+     cd cicd/chapter4
+     python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then
+            pip install -r requirements.txt
+          fi
+- name: Run tests
+        run: |
+          cd cicd/chapter4
+          python -m unittest -v
+
+    - name: Notify success
+        if: success()
+        run: echo "Tests passed on Python ${{ matrix.python-version }}"       
+
+
+ 
 
 
