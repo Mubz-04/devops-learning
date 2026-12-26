@@ -2,23 +2,23 @@ name: Combined Matrix Applications
 on: push
 
 jobs:
- build:
-  runs-on: ubuntu-latest
-  
-  strategy:
-   matrix:
-    python-version: ['3.11', '3.12', '3.13']
+  build:
+    runs-on: ubuntu-latest
 
-  steps:
-  - name: Checkout code
-    uses: actions/checkout@v7
-  - name:  Set up Python
-    uses: actions/setup-python@v7
+    strategy:
+      matrix:
+        python-version: ['3.11', '3.12', '3.13']
 
-    with:
-     python-version: ${{ matrix.python-version }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
 
-    - name: Install dependencies
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
         run: |
           cd cicd/chapter4
           python -m pip install --upgrade pip
@@ -26,16 +26,13 @@ jobs:
             pip install -r requirements.txt
           fi
 
-- name: Run tests
+      - name: Run tests
         run: |
           cd cicd/chapter4
           python -m unittest -v
 
-    - name: Notify success
+      - name: Notify success
         if: success()
-        run: echo "Tests passed on Python ${{ matrix.python-version }}"       
-
-
- 
+        run: echo "Tests passed on Python ${{ matrix.python-version }}"
 
 
