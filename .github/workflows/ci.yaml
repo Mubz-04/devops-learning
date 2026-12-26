@@ -6,8 +6,8 @@ jobs:
   runs-on: ubuntu-latest
   steps:
    - name: Checkout code
-      uses: actions/checkout@v2
+     uses: actions/checkout@v2
    - name: Test-workflow
-      run: echo "Hellow this is my first test run"
+     run: echo "Hellow this is my first test run"
 
 
