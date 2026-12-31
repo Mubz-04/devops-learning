@@ -1,4 +1,4 @@
-name: Combined Matrix Applications
+name:  Task 1 - Automated Python CI Testing
 on: push
 
 jobs:
@@ -20,7 +20,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          cd cicd/chapter4
+          cd cicd/task-1
           python -m pip install --upgrade pip
           if [ -f requirements.txt ]; then
             pip install -r requirements.txt
@@ -28,7 +28,7 @@ jobs:
 
       - name: Run tests
         run: |
-          cd cicd/chapter4
+          cd cicd/task-1
           python -m unittest -v
 
       - name: Notify success
