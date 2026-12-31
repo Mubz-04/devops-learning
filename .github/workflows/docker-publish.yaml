@@ -24,4 +24,4 @@ jobs:
           TAG=$REGISTRY/$IMAGE_NAME:$SHA
 
           docker build -t "$TAG" ./cicd/task-2
-          docker push "$TAG
+          docker push "$TAG"
