@@ -1,0 +1,31 @@
+# Terraform downloads, local state, plan files and machine-specific overrides
+.terraform/
+*.tfstate*
+.terraform.tfstate.lock.info
+*.tfplan
+*.plan
+tfplan*
+*.tfvars
+*.tfvars.json
+*.auto.tfvars*
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+terraform.rc
+.terraformrc
+crash.log
+crash.*.log
+
+# Local credentials, archives and logs
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.zip
+*.log
+.aws/
+.ssh/
+.DS_Store
+# Commit each project's .terraform.lock.hcl.

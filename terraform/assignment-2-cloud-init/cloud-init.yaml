@@ -1,0 +1,10 @@
+#cloud-config
+package_update: true
+packages:
+  - nginx
+  - curl
+
+runcmd:
+  - [nginx, -t]
+  - [systemctl, enable, --now, nginx]
+  - [curl, -fsS, --retry, "5", --retry-connrefused, --output, /dev/null, http://127.0.0.1/]

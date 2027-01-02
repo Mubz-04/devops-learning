@@ -35,7 +35,11 @@ AWS — In progress
 - Security groups, IP addressing and networking
 - Scaling, high availability and load balancing
 
+[Terraform](terraform/README.md)
+- WordPress on EC2 with a custom VPC, public subnets and internet routing
+- NGINX installation with cloud-init and an HTTP check
+- Terraform variables, outputs and mock provider tests
+
 Planned
-- Terraform
 - GitHub Actions and CI/CD
 - Kubernetes
