@@ -2,7 +2,11 @@
 
 ## Project overview
 
-I defined a custom network and one Ubuntu EC2 instance for WordPress. The [network configuration](vpc.tf) controls how requests reach the server. The [instance configuration](main.tf) supplies the security group and first-boot instructions.
+I deployed WordPress on an Ubuntu EC2 instance in AWS London using Terraform from GitHub Codespaces. The [network configuration](vpc.tf) connects the public subnet to the internet. The [instance configuration](main.tf) attaches the security group and passes the installation instructions to cloud-init.
+
+The public homepage showed **How this site works**, the post that WP-CLI sets up on first boot. I captured this screenshot from the EC2 deployment on 2 January 2027.
+
+![WordPress with Terraform homepage on EC2 showing the How this site works post about Apache, PHP and MySQL](screenshots/wordpress-ec2.webp)
 
 ## Network design
 
@@ -27,13 +31,15 @@ The instance depends on the first subnet's route table association. That gives c
 
 ## Verification
 
-I corrected the Terraform reference connecting the security group to the VPC and validated the original configuration.
+On 2 January 2027, the [WordPress instance in London](../screenshots/ec2-status-checks.png) passed all three EC2 status checks. I ran [the verification script](../verify.sh) from Codespaces against its public address. The homepage returned **HTTP 200** and the HTML referenced WordPress assets.
 
-![Original Terraform validation result](screenshots/terraform-validate.png)
+![Codespaces running the WordPress check in eu-west-2. The script found HTTP 200 and the expected page. The temporary IP is hidden.](screenshots/wordpress-http.png)
 
-The screenshot below shows the WordPress homepage from a local integration test with Apache, PHP and MySQL.
+The script reads the instance ID from Terraform, looks up its current public IP in AWS and checks for `wp-content/` or `wp-includes/` in the response. This catches a common setup problem where Apache returns HTTP 200 while still serving its default page.
 
-![Local WordPress test showing the How this site works post](screenshots/local-preview.png)
+### Earlier checks
+
+I corrected the security group's VPC reference and [validated the Terraform configuration](screenshots/terraform-validate.png). I also [tested WordPress locally](screenshots/local-preview.png) with Apache, PHP and MySQL before checking the AWS deployment.
 
 ## Run and check
 

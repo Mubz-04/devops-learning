@@ -2,12 +2,18 @@
 
 ## Project overview
 
-I used Terraform to define two web servers in the AWS London region. The NGINX build uses an existing network. For WordPress, I defined the VPC, subnets and internet route as well as the server. Each project has its own Terraform state.
+I deployed two web servers in the AWS London region with Terraform. For WordPress I built a custom VPC, two public subnets and a route to the internet. For NGINX I used an existing network. Each project has its own Terraform state.
 
 | Project | Infrastructure | Verification |
 |---|---|---|
-| [WordPress on EC2](assignment-1-wordpress/README.md) | Nine resources, including a custom VPC, two public subnets and one EC2 instance | Terraform configuration validated. [Local WordPress preview](assignment-1-wordpress/screenshots/local-preview.png) |
+| [WordPress on EC2](assignment-1-wordpress/README.md) | Nine resources, including a custom VPC, two public subnets and one EC2 instance | [The public homepage](assignment-1-wordpress/screenshots/wordpress-ec2.webp) showed the post created by cloud-init and [passed the HTTP check](assignment-1-wordpress/README.md#verification) |
 | [NGINX with cloud-init](assignment-2-cloud-init/README.md) | An EC2 instance and an HTTP security group | [Original EC2 deployment](assignment-2-cloud-init/screenshots/nginx-ec2.png) returned HTTP 200 with the NGINX welcome page |
+
+## AWS deployment
+
+On 2 January 2027, both instances passed their EC2 status checks. The first row shows NGINX in `eu-west-2b`. The second shows WordPress in `eu-west-2a`. I checked each application's public page separately.
+
+![EC2 in London showing NGINX running with two checks passed and WordPress running with three checks passed. Only the status, type and availability zone columns are shown.](screenshots/ec2-status-checks.png)
 
 ## How the builds work
 

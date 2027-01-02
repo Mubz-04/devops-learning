@@ -24,7 +24,7 @@ I then added an output for the public IP. Reviewing the plan showed an unexpecte
 
 ## Result
 
-The original EC2 deployment returned **HTTP 200** with **Welcome to nginx!** on 2 January 2027. The screenshot below shows the original browser check with the address and unrelated tabs removed.
+On 2 January 2027, the [NGINX instance in London](../screenshots/ec2-status-checks.png) passed both EC2 status checks. Its public page returned **HTTP 200** and displayed the NGINX welcome message. The screenshot below shows the original browser check with the address and unrelated tabs removed.
 
 ![NGINX welcome page served from the original EC2 instance](screenshots/nginx-ec2.png)
 
